@@ -5,7 +5,7 @@
         WindowStyle="None"
         ResizeMode="NoResize"
         AllowsTransparency="True"
-        Background="#7305060A"
+        Background="#59070A10"
         Topmost="True"
         ShowInTaskbar="False"
         WindowStartupLocation="Manual"
@@ -32,10 +32,10 @@
       <StackPanel>
         <TextBlock x:Name="Coordinates"
                    Foreground="{StaticResource TextPrimary}"
-                   FontFamily="{StaticResource UiFont}" FontSize="13" FontWeight="Medium" />
+                   FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" />
         <TextBlock Text="Клик — выбрать точку · Esc — отмена"
                    Foreground="{StaticResource TextMuted}"
-                   FontFamily="{StaticResource UiFont}" FontSize="11"
+                   FontFamily="Segoe UI" FontSize="11"
                    Margin="0,3,0,0" />
       </StackPanel>
     </Border>

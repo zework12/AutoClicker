@@ -9,8 +9,7 @@
   <Border x:Name="Chrome" Style="{StaticResource FieldChrome}">
     <TextBlock x:Name="Display"
                Foreground="{StaticResource TextPrimary}"
-               FontFamily="{StaticResource MonoFont}"
-               FontSize="12.5"
+               FontSize="13"
                Margin="8,0"
                TextTrimming="CharacterEllipsis"
                HorizontalAlignment="Center"
