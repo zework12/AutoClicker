@@ -4,15 +4,15 @@
   <!-- Everything sits on an 8 px grid: controls are 32 high, rows are 40 apart,
        corners are 8. Hover is a soft fade of a light sheet, never a hard swap. -->
 
-  <Duration x:Key="HoverIn">0:0:0.10</Duration>
-  <Duration x:Key="HoverOut">0:0:0.18</Duration>
+  <Duration x:Key="HoverIn">0:0:0.15</Duration>
+  <Duration x:Key="HoverOut">0:0:0.22</Duration>
 
   <!-- ===== Text ===== -->
 
   <Style x:Key="PageTitle" TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     <Setter Property="FontSize" Value="20" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontWeight" Value="Medium" />
   </Style>
 
   <Style x:Key="FieldLabel" TargetType="TextBlock">
@@ -31,8 +31,8 @@
 
   <Style x:Key="SectionTitle" TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
     <Setter Property="FontSize" Value="11" />
-    <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
@@ -70,12 +70,13 @@
        rounded box; the outline only shows up for focus or an error. -->
   <Style x:Key="FieldChrome" TargetType="Border">
     <Setter Property="Background" Value="{StaticResource FieldBackground}" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{StaticResource Edge}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="8" />
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter Property="Background" Value="{StaticResource FieldHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource EdgeHover}" />
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -85,7 +86,8 @@
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     <Setter Property="CaretBrush" Value="{StaticResource TextPrimary}" />
     <Setter Property="SelectionBrush" Value="{StaticResource Accent}" />
-    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="12.5" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Template">
       <Setter.Value>
@@ -108,7 +110,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="ListBoxItem">
           <Grid>
-            <Border x:Name="Pill" Background="{StaticResource SegmentSelected}" CornerRadius="6" Opacity="0" />
+            <Border x:Name="Pill" Background="{StaticResource SegmentSelected}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="6" Opacity="0" />
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -139,7 +141,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ListBox">
-          <Border Background="{StaticResource FieldBackground}" CornerRadius="8" Padding="3">
+          <Border Background="{StaticResource FieldBackground}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="8" Padding="2">
             <ItemsPresenter />
           </Border>
         </ControlTemplate>
@@ -157,7 +159,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Grid Background="Transparent">
-            <Border x:Name="Pill" Background="{StaticResource SegmentSelected}" CornerRadius="6" Opacity="0" />
+            <Border x:Name="Pill" Background="{StaticResource SegmentSelected}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="6" Opacity="0" />
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -177,8 +179,10 @@
   <Style x:Key="SegmentHost" TargetType="Border">
     <Setter Property="Height" Value="32" />
     <Setter Property="Background" Value="{StaticResource FieldBackground}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Edge}" />
+    <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="3" />
+    <Setter Property="Padding" Value="2" />
   </Style>
 
   <!-- ===== On/off switch ===== -->
@@ -192,20 +196,19 @@
       <Setter.Value>
         <ControlTemplate TargetType="CheckBox">
           <Grid Width="36" Height="20" Background="Transparent">
-            <Border x:Name="Track" CornerRadius="10" Background="{StaticResource SegmentSelected}" />
+            <Border x:Name="Track" CornerRadius="10" Background="{StaticResource FieldBackground}" BorderBrush="{StaticResource EdgeHover}" BorderThickness="1" />
             <Border x:Name="On" CornerRadius="10" Background="{StaticResource Accent}" Opacity="0" />
             <Ellipse x:Name="Knob"
                      Width="14" Height="14"
                      Margin="3,0"
-                     Fill="#FFFFFF"
-                     Opacity="0.75"
+                     Fill="{StaticResource TextMuted}"
                      HorizontalAlignment="Left"
                      VerticalAlignment="Center" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="On" Property="Opacity" Value="1" />
-              <Setter TargetName="Knob" Property="Opacity" Value="1" />
+              <Setter TargetName="Knob" Property="Fill" Value="{StaticResource OnAccent}" />
               <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
             </Trigger>
           </ControlTemplate.Triggers>
@@ -262,7 +265,7 @@
                 <Thumb Width="14" Height="14" Focusable="False">
                   <Thumb.Template>
                     <ControlTemplate TargetType="Thumb">
-                      <Ellipse Fill="#FFFFFF" />
+                      <Ellipse Fill="{StaticResource TextPrimary}" />
                     </ControlTemplate>
                   </Thumb.Template>
                 </Thumb>
@@ -280,7 +283,7 @@
        the content. Used by the quiet, start and caption buttons. -->
   <ControlTemplate x:Key="PlateButton" TargetType="ButtonBase">
     <Grid>
-      <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding Border.CornerRadius}" />
+      <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding Border.CornerRadius}" />
       <Border x:Name="Sheet" Background="#FFFFFF" Opacity="0" CornerRadius="{TemplateBinding Border.CornerRadius}" />
       <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
     </Grid>
@@ -290,7 +293,7 @@
           <BeginStoryboard>
             <Storyboard>
               <DoubleAnimation Storyboard.TargetName="Sheet" Storyboard.TargetProperty="Opacity"
-                               To="0.09" Duration="{StaticResource HoverIn}" />
+                               To="0.06" Duration="{StaticResource HoverIn}" />
             </Storyboard>
           </BeginStoryboard>
         </Trigger.EnterActions>
@@ -314,6 +317,8 @@
 
   <Style x:Key="QuietButton" TargetType="Button">
     <Setter Property="Background" Value="{StaticResource FieldBackground}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Edge}" />
+    <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
     <Setter Property="Border.CornerRadius" Value="8" />
     <Setter Property="FontSize" Value="13" />
@@ -327,24 +332,30 @@
   <!-- The big Start/Stop button. Tag="stop" switches it to the red "running" look. -->
   <Style x:Key="StartButton" TargetType="Button">
     <Setter Property="Background" Value="{StaticResource Accent}" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{StaticResource OnAccent}" />
     <Setter Property="Border.CornerRadius" Value="10" />
     <Setter Property="FontSize" Value="14" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="Height" Value="44" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Template" Value="{StaticResource PlateButton}" />
     <Style.Triggers>
+      <!-- Running: the same colour as an outline, so start and stop never look alike. -->
       <Trigger Property="Tag" Value="stop">
-        <Setter Property="Background" Value="{StaticResource DangerFill}" />
+        <Setter Property="Background" Value="{StaticResource AccentSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentEdge}" />
+        <Setter Property="Foreground" Value="{StaticResource Accent}" />
       </Trigger>
     </Style.Triggers>
   </Style>
 
   <!-- Small key name shown inside a Start button. -->
   <Style x:Key="KeyCap" TargetType="Border">
-    <Setter Property="Background" Value="#2E000000" />
+    <Setter Property="Background" Value="#1F000000" />
+    <Setter Property="TextElement.FontFamily" Value="{StaticResource MonoFont}" />
     <Setter Property="CornerRadius" Value="5" />
     <Setter Property="Padding" Value="7,1,7,2" />
     <Setter Property="Margin" Value="10,1,0,0" />
@@ -356,6 +367,7 @@
     <Setter Property="Width" Value="32" />
     <Setter Property="Height" Value="32" />
     <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
     <Setter Property="Border.CornerRadius" Value="8" />
     <Setter Property="Focusable" Value="False" />
@@ -382,8 +394,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="RadioButton">
           <Grid Background="Transparent">
-            <Border x:Name="Selected" Background="{StaticResource NavSelected}" CornerRadius="8" Opacity="0" />
-            <Border x:Name="Sheet" Background="#FFFFFF" CornerRadius="8" Opacity="0" />
+            <Border x:Name="Selected" Background="{StaticResource NavSelected}" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="10" Opacity="0" />
+            <Border x:Name="Sheet" Background="#FFFFFF" CornerRadius="10" Opacity="0" />
             <ContentPresenter Margin="12,0,10,0" VerticalAlignment="Center" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -419,7 +431,8 @@
   <!-- Hotkey shown at the right edge of a sidebar entry. -->
   <Style x:Key="NavKey" TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource TextFaint}" />
-    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="11" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="MaxWidth" Value="62" />
     <Setter Property="TextTrimming" Value="CharacterEllipsis" />

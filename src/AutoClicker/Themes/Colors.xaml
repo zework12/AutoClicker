@@ -1,33 +1,46 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- Surfaces: three steps of the same blue-grey, no outlines between them. -->
-  <SolidColorBrush x:Key="WindowBackground" Color="#11151D" />
-  <SolidColorBrush x:Key="SidebarBackground" Color="#0B0E14" />
-  <SolidColorBrush x:Key="WindowBorder" Color="#222A38" />
-  <SolidColorBrush x:Key="Hairline" Color="#1D2431" />
+  <!-- zework «Микс»: near-black base, surfaces a few percent lighter, depth from
+       surface steps and thin cool edges rather than shadows. One accent. -->
 
-  <SolidColorBrush x:Key="FieldBackground" Color="#1A202C" />
-  <SolidColorBrush x:Key="FieldHover" Color="#1F2634" />
-  <SolidColorBrush x:Key="SegmentSelected" Color="#303A4E" />
-  <SolidColorBrush x:Key="NavSelected" Color="#181E2A" />
+  <FontFamily x:Key="UiFont">pack://application:,,,/Resources/Fonts/#Inter</FontFamily>
+  <FontFamily x:Key="MonoFont">pack://application:,,,/Resources/Fonts/#JetBrains Mono</FontFamily>
 
-  <SolidColorBrush x:Key="TextPrimary" Color="#E8ECF4" />
-  <SolidColorBrush x:Key="TextSecondary" Color="#B4BCCB" />
-  <SolidColorBrush x:Key="TextMuted" Color="#7C859A" />
-  <SolidColorBrush x:Key="TextFaint" Color="#4F586C" />
+  <!-- Surfaces: white at 0 / 2 / 4 / 6 / 9 % over the base. -->
+  <SolidColorBrush x:Key="WindowBackground" Color="#05060A" />
+  <SolidColorBrush x:Key="SidebarBackground" Color="#0A0B0F" />
+  <SolidColorBrush x:Key="FieldBackground" Color="#0F1014" />
+  <SolidColorBrush x:Key="FieldHover" Color="#141519" />
+  <SolidColorBrush x:Key="NavSelected" Color="#111216" />
+  <SolidColorBrush x:Key="SegmentSelected" Color="#1B1C21" />
+  <SolidColorBrush x:Key="ButtonBackground" Color="#0F1014" />
 
-  <!-- The one accent; green / amber / red are reserved for state. -->
-  <SolidColorBrush x:Key="Accent" Color="#5B8DEF" />
-  <SolidColorBrush x:Key="Danger" Color="#E8695F" />
-  <SolidColorBrush x:Key="DangerFill" Color="#C24A41" />
-  <SolidColorBrush x:Key="Success" Color="#4CCB7C" />
-  <SolidColorBrush x:Key="Warning" Color="#E2A655" />
+  <!-- Edges: rgba(186,215,247,.12) at rest, .24 on hover. -->
+  <SolidColorBrush x:Key="Edge" Color="#1FBAD7F7" />
+  <SolidColorBrush x:Key="EdgeHover" Color="#3DBAD7F7" />
+  <SolidColorBrush x:Key="WindowBorder" Color="#1FBAD7F7" />
+  <SolidColorBrush x:Key="Hairline" Color="#1FBAD7F7" />
 
-  <SolidColorBrush x:Key="ButtonBackground" Color="#1E2533" />
+  <SolidColorBrush x:Key="TextPrimary" Color="#EEF5FC" />
+  <SolidColorBrush x:Key="TextSecondary" Color="#C7D3EA" />
+  <SolidColorBrush x:Key="TextMuted" Color="#9DA7BA" />
+  <SolidColorBrush x:Key="TextFaint" Color="#5F6879" />
+
+  <!-- Project colour: the main button, anything switched on, live state. -->
+  <SolidColorBrush x:Key="Accent" Color="#FF6F91" />
+  <SolidColorBrush x:Key="AccentSoft" Color="#1AFF6F91" />
+  <SolidColorBrush x:Key="AccentEdge" Color="#8CFF6F91" />
+  <SolidColorBrush x:Key="OnAccent" Color="#14070C" />
+
+  <!-- State. «Running» is the accent itself; amber and red only for pause and errors. -->
+  <SolidColorBrush x:Key="Success" Color="#FF6F91" />
+  <SolidColorBrush x:Key="Warning" Color="#E5B567" />
+  <SolidColorBrush x:Key="Danger" Color="#F0645A" />
+  <SolidColorBrush x:Key="DangerFill" Color="#F0645A" />
 
   <!-- The overlay sits on top of a game, so it stays translucent. -->
-  <SolidColorBrush x:Key="OverlayBackground" Color="#E60F131B" />
-  <SolidColorBrush x:Key="OverlayBorder" Color="#24FFFFFF" />
+  <SolidColorBrush x:Key="OverlayBackground" Color="#E605060A" />
+  <SolidColorBrush x:Key="OverlayBorder" Color="#2EBAD7F7" />
 
 </ResourceDictionary>

@@ -7,7 +7,8 @@
         ResizeMode="CanMinimize"
         SizeToContent="WidthAndHeight"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource WindowBackground}"
+        AllowsTransparency="True"
+        Background="Transparent"
         SourceInitialized="OnSourceInitialized"
         Closing="OnClosing"
         IsVisibleChanged="OnVisibleChanged"
@@ -31,11 +32,12 @@
           Background="{StaticResource WindowBackground}"
           BorderBrush="{StaticResource WindowBorder}"
           BorderThickness="1"
+          CornerRadius="16"
           UseLayoutRounding="True"
           SnapsToDevicePixels="True"
           Focusable="True"
           FocusVisualStyle="{x:Null}"
-          TextElement.FontFamily="Segoe UI"
+          TextElement.FontFamily="{StaticResource UiFont}"
           TextElement.FontSize="13"
           TextElement.Foreground="{StaticResource TextPrimary}">
     <Grid>
@@ -45,7 +47,8 @@
       </Grid.ColumnDefinitions>
 
       <!-- ================= Sidebar ================= -->
-      <Border Background="{StaticResource SidebarBackground}">
+      <Border Background="{StaticResource SidebarBackground}" CornerRadius="15,0,0,15"
+              BorderBrush="{StaticResource Edge}" BorderThickness="0,0,1,0">
         <DockPanel Margin="8,0,8,14">
 
           <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="56" Margin="14,0,0,4">
@@ -54,7 +57,7 @@
                   Fill="{StaticResource Accent}"
                   VerticalAlignment="Center"
                   Margin="0,1,11,0" />
-            <TextBlock Text="Автокликер" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Text="Автокликер" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
           </StackPanel>
 
           <TextBlock x:Name="SidebarHint" DockPanel.Dock="Bottom"
@@ -155,7 +158,7 @@
             <TextBlock Text="Мышь" Style="{StaticResource PageTitle}" />
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
               <Ellipse x:Name="MouseDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="MouseStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="MouseStatus" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -271,7 +274,7 @@
             <TextBlock Text="Клавиатура" Style="{StaticResource PageTitle}" />
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
               <Ellipse x:Name="KeyDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="KeyStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="KeyStatus" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -369,7 +372,7 @@
             <TextBlock Text="Камера" Style="{StaticResource PageTitle}" />
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
               <Ellipse x:Name="CamDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="CamStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="CamStatus" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -464,7 +467,7 @@
             <TextBlock Text="Случайный макрос" Style="{StaticResource PageTitle}" />
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
               <Ellipse x:Name="RndDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="RndStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="RndStatus" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 

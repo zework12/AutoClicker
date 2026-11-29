@@ -135,8 +135,8 @@ internal sealed class TrayIconService : IDisposable
         {
             g.SmoothingMode = Drawing.Drawing2D.SmoothingMode.AntiAlias;
             g.PixelOffsetMode = Drawing.Drawing2D.PixelOffsetMode.Half;
-            using var ringBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(0x0B, 0x0E, 0x14));
-            using var dotBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(0x4C, 0xCB, 0x7C));
+            using var ringBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(0x05, 0x06, 0x0A));
+            using var dotBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(0xFF, 0x6F, 0x91));
             g.FillEllipse(ringBrush, origin, origin, outer, outer);
             g.FillEllipse(dotBrush, origin + ring, origin + ring, dot, dot);
         }
