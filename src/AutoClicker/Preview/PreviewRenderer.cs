@@ -70,6 +70,18 @@ internal static class PreviewRenderer
                 Save(page.DetachContent(), directory, "menu-" + pages[i] + "-running", null);
             }
 
+            // Clean set for the README and the site: everything running, no errors.
+            var show = new AppSettings();
+            show.Mouse.IntervalAsRate = true;
+            show.Keyboard.Ctrl = true;
+            for (int i = 0; i < pages.Length; i++)
+            {
+                var page = new MenuWindow(null, show, allBusy);
+                page.ExpandAdvanced(pages[i] == "camera");
+                page.SelectPage(i);
+                Save(page.DetachContent(), directory, "showcase-" + pages[i], null);
+            }
+
             // Overlay over a mid-tone backdrop, the way it sits on a game.
             var backdrop = new LinearGradientBrush(Color.FromRgb(0x5B, 0x7A, 0x4E), Color.FromRgb(0x2C, 0x3F, 0x59), 20);
             var sample = new AppSettings();
