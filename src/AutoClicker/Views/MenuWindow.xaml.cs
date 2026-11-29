@@ -643,6 +643,8 @@ public partial class MenuWindow : Window
             onButton.Text = text;
             cap.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             inSidebar.Text = text;
+            if (inSidebar.Parent is Border sidebarCap)
+                sidebarCap.Visibility = text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
     }
 

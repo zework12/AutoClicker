@@ -53,8 +53,8 @@
             <Path Data="M 0,0 L 0,12 L 3.4,9 L 5.6,14 L 7.6,13.1 L 5.4,8.2 L 9.6,8.2 Z"
                   Fill="{StaticResource Accent}"
                   VerticalAlignment="Center"
-                  Margin="0,1,11,0" />
-            <TextBlock Text="Автокликер" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  Margin="0,1,12,0" />
+            <TextBlock Text="Автокликер" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
           </StackPanel>
 
           <TextBlock x:Name="SidebarHint" DockPanel.Dock="Bottom"
@@ -85,7 +85,9 @@
                 <Ellipse x:Name="NavMouseDot" Width="7" Height="7" Margin="0,1,0,0"
                          HorizontalAlignment="Left" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="Мышь" VerticalAlignment="Center" />
-                <TextBlock x:Name="NavMouseKey" Grid.Column="2" Style="{StaticResource NavKey}" />
+                <Border Grid.Column="2" Style="{StaticResource NavKeyCap}">
+                  <TextBlock x:Name="NavMouseKey" Style="{StaticResource NavKey}" />
+                </Border>
               </Grid>
             </RadioButton>
 
@@ -99,7 +101,9 @@
                 <Ellipse x:Name="NavKeyboardDot" Width="7" Height="7" Margin="0,1,0,0"
                          HorizontalAlignment="Left" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="Клавиатура" VerticalAlignment="Center" />
-                <TextBlock x:Name="NavKeyboardKey" Grid.Column="2" Style="{StaticResource NavKey}" />
+                <Border Grid.Column="2" Style="{StaticResource NavKeyCap}">
+                  <TextBlock x:Name="NavKeyboardKey" Style="{StaticResource NavKey}" />
+                </Border>
               </Grid>
             </RadioButton>
 
@@ -113,7 +117,9 @@
                 <Ellipse x:Name="NavCameraDot" Width="7" Height="7" Margin="0,1,0,0"
                          HorizontalAlignment="Left" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="Камера" VerticalAlignment="Center" />
-                <TextBlock x:Name="NavCameraKey" Grid.Column="2" Style="{StaticResource NavKey}" />
+                <Border Grid.Column="2" Style="{StaticResource NavKeyCap}">
+                  <TextBlock x:Name="NavCameraKey" Style="{StaticResource NavKey}" />
+                </Border>
               </Grid>
             </RadioButton>
 
@@ -127,7 +133,9 @@
                 <Ellipse x:Name="NavRandomDot" Width="7" Height="7" Margin="0,1,0,0"
                          HorizontalAlignment="Left" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" Text="Случайный макрос" VerticalAlignment="Center" />
-                <TextBlock x:Name="NavRandomKey" Grid.Column="2" Style="{StaticResource NavKey}" />
+                <Border Grid.Column="2" Style="{StaticResource NavKeyCap}">
+                  <TextBlock x:Name="NavRandomKey" Style="{StaticResource NavKey}" />
+                </Border>
               </Grid>
             </RadioButton>
           </StackPanel>
@@ -153,9 +161,9 @@
         <DockPanel x:Name="PageMouse">
           <StackPanel DockPanel.Dock="Top" Margin="0,0,0,22">
             <TextBlock Text="Мышь" Style="{StaticResource PageTitle}" />
-            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
               <Ellipse x:Name="MouseDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="MouseStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="MouseStatus" FontSize="13" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -164,7 +172,7 @@
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="MouseStartText" Text="Старт" VerticalAlignment="Center" />
               <Border x:Name="MouseStartCap" Style="{StaticResource KeyCap}">
-                <TextBlock x:Name="MouseStartKey" FontSize="11.5" FontWeight="Normal" />
+                <TextBlock x:Name="MouseStartKey" FontSize="12" FontWeight="Normal" />
               </Border>
             </StackPanel>
           </Button>
@@ -269,9 +277,9 @@
         <DockPanel x:Name="PageKeyboard" Visibility="Collapsed">
           <StackPanel DockPanel.Dock="Top" Margin="0,0,0,22">
             <TextBlock Text="Клавиатура" Style="{StaticResource PageTitle}" />
-            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
               <Ellipse x:Name="KeyDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="KeyStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="KeyStatus" FontSize="13" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -280,7 +288,7 @@
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="KeyStartText" Text="Старт" VerticalAlignment="Center" />
               <Border x:Name="KeyStartCap" Style="{StaticResource KeyCap}">
-                <TextBlock x:Name="KeyStartKey" FontSize="11.5" FontWeight="Normal" />
+                <TextBlock x:Name="KeyStartKey" FontSize="12" FontWeight="Normal" />
               </Border>
             </StackPanel>
           </Button>
@@ -367,9 +375,9 @@
         <DockPanel x:Name="PageCamera" Visibility="Collapsed">
           <StackPanel DockPanel.Dock="Top" Margin="0,0,0,22">
             <TextBlock Text="Камера" Style="{StaticResource PageTitle}" />
-            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
               <Ellipse x:Name="CamDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="CamStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="CamStatus" FontSize="13" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -378,7 +386,7 @@
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="CamStartText" Text="Старт" VerticalAlignment="Center" />
               <Border x:Name="CamStartCap" Style="{StaticResource KeyCap}">
-                <TextBlock x:Name="CamStartKey" FontSize="11.5" FontWeight="Normal" />
+                <TextBlock x:Name="CamStartKey" FontSize="12" FontWeight="Normal" />
               </Border>
             </StackPanel>
           </Button>
@@ -462,9 +470,9 @@
         <DockPanel x:Name="PageRandom" Visibility="Collapsed">
           <StackPanel DockPanel.Dock="Top" Margin="0,0,0,22">
             <TextBlock Text="Случайный макрос" Style="{StaticResource PageTitle}" />
-            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
               <Ellipse x:Name="RndDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="RndStatus" FontSize="12.5" VerticalAlignment="Center" />
+              <TextBlock x:Name="RndStatus" FontSize="13" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
 
@@ -473,7 +481,7 @@
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="RndStartText" Text="Случайный макрос" VerticalAlignment="Center" />
               <Border x:Name="RndStartCap" Style="{StaticResource KeyCap}">
-                <TextBlock x:Name="RndStartKey" FontSize="11.5" FontWeight="Normal" />
+                <TextBlock x:Name="RndStartKey" FontSize="12" FontWeight="Normal" />
               </Border>
             </StackPanel>
           </Button>
@@ -549,13 +557,13 @@
             <Grid Height="40" Margin="0,0,0,16">
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="Только в окне игры" Style="{StaticResource FieldLabel}" Foreground="{StaticResource TextPrimary}" />
-                <TextBlock Text="Переключились в другое окно — всё встаёт на паузу."
-                           Style="{StaticResource Hint}" Margin="0,3,0,0" />
+                <TextBlock Text="Переключились в другое окно — всё встаёт на паузу"
+                           Style="{StaticResource Hint}" Margin="0,4,0,0" />
               </StackPanel>
               <CheckBox x:Name="LockSwitch" Style="{StaticResource Switch}" Click="OnLockChanged" />
             </Grid>
 
-            <TextBlock Text="ГОРЯЧИЕ КЛАВИШИ" Style="{StaticResource SectionTitle}" Margin="0,0,0,10" />
+            <TextBlock Text="Горячие клавиши" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
             <UniformGrid Columns="3" Margin="0,0,-8,0">
               <StackPanel Style="{StaticResource Cell}">
                 <TextBlock Text="Мышь" Style="{StaticResource CellLabel}" />
@@ -590,7 +598,7 @@
                        Margin="0,0,0,8" Visibility="Collapsed" />
 
             <Grid Height="24" Margin="0,8,0,10">
-              <TextBlock Text="ОВЕРЛЕЙ" Style="{StaticResource SectionTitle}" />
+              <TextBlock Text="Оверлей" Style="{StaticResource SectionTitle}" />
               <CheckBox x:Name="OverlaySwitch" Style="{StaticResource Switch}"
                         ToolTip="Показывать оверлей поверх игры" Click="OnOverlayChanged" />
             </Grid>

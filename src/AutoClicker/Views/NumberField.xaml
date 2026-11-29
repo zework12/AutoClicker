@@ -8,7 +8,7 @@
           Style="{StaticResource FieldChrome}"
           Cursor="IBeam"
           MouseLeftButtonDown="OnChromeMouseDown">
-    <DockPanel Margin="11,0" LastChildFill="True">
+    <DockPanel Margin="12,0" LastChildFill="True">
       <TextBlock x:Name="PrefixText"
                  DockPanel.Dock="Left"
                  Foreground="{StaticResource TextMuted}"

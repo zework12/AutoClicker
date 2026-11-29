@@ -21,8 +21,8 @@
           Background="{StaticResource OverlayBackground}"
           BorderBrush="{StaticResource OverlayBorder}"
           BorderThickness="1"
-          CornerRadius="9"
-          Padding="11,8,12,7"
+          CornerRadius="10"
+          Padding="12,8,12,8"
           UseLayoutRounding="True"
           SnapsToDevicePixels="True"
           TextElement.FontFamily="Segoe UI"
@@ -44,30 +44,30 @@
       </Grid.RowDefinitions>
 
       <Ellipse x:Name="MouseDot" Width="7" Height="7" VerticalAlignment="Center" Margin="0,1,8,0" />
-      <TextBlock x:Name="MouseName" Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center" />
-      <TextBlock x:Name="MouseState" Grid.Column="2" Margin="14,0,0,0"
+      <TextBlock x:Name="MouseName" Grid.Column="1" FontWeight="Medium" VerticalAlignment="Center" />
+      <TextBlock x:Name="MouseState" Typography.NumeralAlignment="Tabular" Grid.Column="2" Margin="14,0,0,0"
                  HorizontalAlignment="Right" VerticalAlignment="Center" />
 
       <Ellipse x:Name="KeyDot" Grid.Row="1" Width="7" Height="7" VerticalAlignment="Center" Margin="0,1,8,0" />
-      <TextBlock x:Name="KeyName" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center"
+      <TextBlock x:Name="KeyName" Grid.Row="1" Grid.Column="1" FontWeight="Medium" VerticalAlignment="Center"
                  MaxWidth="130" TextTrimming="CharacterEllipsis" />
-      <TextBlock x:Name="KeyState" Grid.Row="1" Grid.Column="2" Margin="14,0,0,0"
+      <TextBlock x:Name="KeyState" Typography.NumeralAlignment="Tabular" Grid.Row="1" Grid.Column="2" Margin="14,0,0,0"
                  HorizontalAlignment="Right" VerticalAlignment="Center" />
 
       <Ellipse x:Name="CamDot" Grid.Row="2" Width="7" Height="7" VerticalAlignment="Center" Margin="0,1,8,0" />
-      <TextBlock Grid.Row="2" Grid.Column="1" Text="Камера" FontWeight="SemiBold" VerticalAlignment="Center" />
-      <TextBlock x:Name="CamState" Grid.Row="2" Grid.Column="2" Margin="14,0,0,0"
+      <TextBlock Grid.Row="2" Grid.Column="1" Text="Камера" FontWeight="Medium" VerticalAlignment="Center" />
+      <TextBlock x:Name="CamState" Typography.NumeralAlignment="Tabular" Grid.Row="2" Grid.Column="2" Margin="14,0,0,0"
                  HorizontalAlignment="Right" VerticalAlignment="Center" />
 
       <Ellipse x:Name="RndDot" Grid.Row="3" Width="7" Height="7" VerticalAlignment="Center" Margin="0,1,8,0" />
-      <TextBlock Grid.Row="3" Grid.Column="1" Text="Макрос" FontWeight="SemiBold" VerticalAlignment="Center" />
-      <TextBlock x:Name="RndState" Grid.Row="3" Grid.Column="2" Margin="14,0,0,0"
+      <TextBlock Grid.Row="3" Grid.Column="1" Text="Макрос" FontWeight="Medium" VerticalAlignment="Center" />
+      <TextBlock x:Name="RndState" Typography.NumeralAlignment="Tabular" Grid.Row="3" Grid.Column="2" Margin="14,0,0,0"
                  HorizontalAlignment="Right" VerticalAlignment="Center" />
 
       <TextBlock x:Name="MenuHint" Grid.Row="4" Grid.ColumnSpan="3"
                  Foreground="{StaticResource TextFaint}"
-                 FontSize="10.5"
-                 Margin="0,3,0,0"
+                 FontSize="11"
+                 Margin="0,4,0,0"
                  HorizontalAlignment="Right" />
     </Grid>
   </Border>

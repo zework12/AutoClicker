@@ -26,17 +26,17 @@
             BorderBrush="{StaticResource OverlayBorder}"
             BorderThickness="1"
             CornerRadius="8"
-            Padding="11,8"
+            Padding="12,8"
             IsHitTestVisible="False"
             Visibility="Hidden">
       <StackPanel>
         <TextBlock x:Name="Coordinates"
                    Foreground="{StaticResource TextPrimary}"
-                   FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" />
+                   FontFamily="Segoe UI" FontSize="13" FontWeight="Medium" />
         <TextBlock Text="Клик — выбрать точку · Esc — отмена"
                    Foreground="{StaticResource TextMuted}"
                    FontFamily="Segoe UI" FontSize="11"
-                   Margin="0,3,0,0" />
+                   Margin="0,4,0,0" />
       </StackPanel>
     </Border>
   </Canvas>
